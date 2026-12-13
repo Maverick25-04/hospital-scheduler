@@ -1,10 +1,7 @@
-# Part 1 (Member 1): data, input helpers, lookup and display helpers
-
 doctors = []        # each item: {"id", "name", "specialization"}
 patients = []       # each item: {"id", "name", "age", "contact"}
 appointments = []   # each item: {"id", "doctor_id", "patient_id", "date", "time", "status"}
 
-# Clinic time slots: every 30 minutes from 09:00 to 16:30
 SLOTS = []
 for hour in range(9, 17):
     SLOTS.append(f"{hour:02d}:00")
