@@ -1,4 +1,3 @@
-# Main menu (Member 1) - run this file
 from basics import read_number
 from records import (add_doctor, add_patient, show_doctors, show_patients,
                      search_appointments, appointments_by_date)
