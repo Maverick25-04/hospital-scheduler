@@ -1,4 +1,3 @@
-# Part 3 (Member 3): availability, booking, cancelling, modifying
 from basics import (doctors, patients, appointments, SLOTS, read_text, read_number,
                     read_date, read_time, find_doctor, find_patient,
                     find_appointment, print_appointment)
