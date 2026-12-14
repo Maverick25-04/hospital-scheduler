@@ -1,9 +1,20 @@
+# Part 3 (Member 3): availability, booking, cancelling, modifying
 from basics import (doctors, patients, appointments, SLOTS, read_text, read_number,
                     read_date, read_time, find_doctor, find_patient,
-                    find_appointment, print_appointment)
+                    find_appointment, print_appointment, is_past)
 from records import show_doctors
+from datetime import datetime
 
 appointment_count = 0
+
+
+# ---------- Past date check ----------
+def read_future_date(prompt="Date (DD-MM-YYYY): "):
+    while True:
+        text = read_date(prompt)
+        if datetime.strptime(text, "%d-%m-%Y").date() >= datetime.today().date():
+            return text
+        print("  Past dates are not allowed.")
 
 
 # ---------- Conflict checking ----------
@@ -28,7 +39,7 @@ def patient_is_busy(patient_id, date, time, skip_id=""):
 def free_slots(doctor_id, date, skip_id=""):
     free = []
     for t in SLOTS:
-        if not doctor_is_busy(doctor_id, date, t, skip_id):
+        if not is_past(date, t) and not doctor_is_busy(doctor_id, date, t, skip_id):
             free.append(t)
     return free
 
@@ -73,7 +84,7 @@ def book_appointment():
         print("  Patient not found. Register the patient first.")
         return
 
-    date = read_date()
+    date = read_future_date()
     free = free_slots(doctor_id, date)
     if len(free) == 0:
         print("  No free slots for this doctor on that date.")
@@ -82,6 +93,9 @@ def book_appointment():
     print("  " + "  ".join(free))
 
     time = read_time()
+    if is_past(date, time):
+        print("  That time has already passed. Choose a future time.")
+        return
     if doctor_is_busy(doctor_id, date, time):
         print(f"  Conflict: Dr. {doctor['name']} already has an appointment at {time} on {date}.")
         return
@@ -139,7 +153,7 @@ def modify_appointment():
             print("  Doctor not found.")
             return
     else:
-        new_date = read_date("New date (DD-MM-YYYY): ")
+        new_date = read_future_date("New date (DD-MM-YYYY): ")
 
     free = free_slots(new_doctor, new_date, appt["id"])
     if len(free) == 0:
@@ -147,6 +161,9 @@ def modify_appointment():
         return
     print(f"  Available times on {new_date}: " + "  ".join(free))
     new_time = read_time("New time (HH:MM): ")
+    if is_past(new_date, new_time):
+        print("  That time has already passed. No changes made.")
+        return
 
     if doctor_is_busy(new_doctor, new_date, new_time, appt["id"]):
         print("  Conflict: the doctor is already booked then. No changes made.")
