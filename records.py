@@ -3,7 +3,6 @@ from basics import (doctors, patients, appointments, read_text, read_number,
 
 patient_count = 0
 
-
 def add_doctor():
     print("\n--- Add Doctor ---")
     doctor_id = read_text("Doctor ID: ").upper()
