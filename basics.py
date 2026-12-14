@@ -1,3 +1,5 @@
+from datetime import datetime
+
 doctors = []        # each item: {"id", "name", "specialization"}
 patients = []       # each item: {"id", "name", "age", "contact"}
 appointments = []   # each item: {"id", "doctor_id", "patient_id", "date", "time", "status"}
@@ -89,6 +91,11 @@ def sort_key(appt):
     # Turns DD-MM-YYYY into YYYYMMDD so dates sort correctly, then adds time
     day, month, year = appt["date"].split("-")
     return year + month + day + appt["time"]
+
+
+def is_past(date, time):
+    now = datetime.now().strftime("%Y%m%d%H:%M")
+    return sort_key({"date": date, "time": time}) <= now
 
 
 # ---------- Display helpers ----------
