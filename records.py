@@ -14,7 +14,6 @@ def add_doctor():
     doctors.append({"id": doctor_id, "name": name, "specialization": spec})
     print(f"  Doctor {name} ({spec}) added with ID {doctor_id}.")
 
-
 def add_patient():
     global patient_count
     print("\n--- Add Patient ---")
@@ -56,7 +55,6 @@ def show_patients():
         return
     for p in patients:
         print(f"  {p['id']}  {p['name']:<15} Age: {p['age']:<3} Contact: {p['contact']}")
-
 
 def search_appointments():
     print("\n--- Search Appointments ---")
