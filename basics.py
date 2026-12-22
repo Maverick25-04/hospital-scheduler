@@ -41,6 +41,8 @@ def is_valid_date(text):
     if len(day) != 2 or len(month) != 2 or len(year) != 4:
         return False
     day, month, year = int(day), int(month), int(year)
+    if year < 1:                      # new line
+        return False 
     if month < 1 or month > 12:
         return False
     days_in_month = [31, 29 if is_leap(year) else 28, 31, 30, 31, 30,
