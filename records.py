@@ -1,5 +1,5 @@
 from basics import (doctors, patients, appointments, read_text, read_number,
-                    read_date, find_doctor, find_patient, print_appointment_list)
+                    find_doctor, find_patient, print_appointment_list)
 
 patient_count = 0
 
@@ -11,22 +11,26 @@ def add_doctor():
         return
     name = read_text("Doctor name: ")
     spec = read_text("Specialization: ").title()
-    doctors.append({"id": doctor_id, "name": name, "specialization": spec})
-    print(f"  Doctor {name} ({spec}) added with ID {doctor_id}.")
+    fee = read_number("Consultation fee (Rs.): ", 1, 100000)
+    doctors.append({"id": doctor_id, "name": name, "specialization": spec, "fee": fee})
+    print(f"  Doctor {name} ({spec}), fee Rs. {fee}, added with ID {doctor_id}.")
 
 def add_patient():
     global patient_count
     print("\n--- Add Patient ---")
     name = read_text("Patient name: ")
     age = read_number("Age: ", 0, 120)
+    print("  Gender: 1. Male  2. Female  3. Other")
+    gender = ["Male", "Female", "Other"][read_number("  Choose gender: ", 1, 3) - 1]
     while True:
-        contact = read_text("Contact number: ")
-        if contact.isdigit() and 7 <= len(contact) <= 15:
+        contact = read_text("Contact number (10 digits): ")
+        if contact.isdigit() and len(contact) == 10:
             break
-        print("  Enter digits only (7 to 15 digits).")
+        print("  Enter exactly 10 digits.")
     patient_count += 1
     patient_id = f"P{patient_count:03d}"
-    patients.append({"id": patient_id, "name": name, "age": age, "contact": contact})
+    patients.append({"id": patient_id, "name": name, "age": age, "gender": gender,
+                     "contact": contact})
     print(f"  Patient registered. Patient ID: {patient_id}")
 
 
@@ -45,7 +49,7 @@ def show_doctors():
         print(f"\n  {s}")
         for d in doctors:
             if d["specialization"] == s:
-                print(f"    {d['id']:<8} Dr. {d['name']}")
+                print(f"    {d['id']:<8} Dr. {d['name']:<15} Fee: Rs. {d['fee']}")
 
 
 def show_patients():
@@ -54,7 +58,7 @@ def show_patients():
         print("  No patients registered yet.")
         return
     for p in patients:
-        print(f"  {p['id']}  {p['name']:<15} Age: {p['age']:<3} Contact: {p['contact']}")
+        print(f"  {p['id']}  {p['name']:<15} Age: {p['age']:<3} Gender: {p['gender']:<7} Contact: {p['contact']}")
 
 def search_appointments():
     print("\n--- Search Appointments ---")
@@ -74,15 +78,4 @@ def search_appointments():
         if term in name.lower():
             results.append(a)
     print()
-    print_appointment_list(results)
-
-
-def appointments_by_date():
-    print("\n--- Appointments by Date ---")
-    date = read_date()
-    results = []
-    for a in appointments:
-        if a["status"] == "Booked" and a["date"] == date:
-            results.append(a)
-    print(f"\n  Appointments on {date}:")
     print_appointment_list(results)
