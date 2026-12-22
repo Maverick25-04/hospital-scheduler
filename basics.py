@@ -18,7 +18,6 @@ def read_text(prompt):
             return value
         print("  Input cannot be empty.")
 
-
 def read_number(prompt, low, high):
     while True:
         value = input(prompt).strip()
