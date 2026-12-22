@@ -1,6 +1,6 @@
 from basics import read_number
 from records import (add_doctor, add_patient, show_doctors, show_patients,
-                     search_appointments, appointments_by_date)
+                     search_appointments)
 from appointments import (show_available_times, book_appointment,
                           cancel_appointment, modify_appointment)
 
@@ -18,7 +18,6 @@ def show_menu():
     print(" 7. Cancel appointment")
     print(" 8. Modify appointment")
     print(" 9. Search appointments (patient / doctor)")
-    print("10. Appointments for a date")
     print(" 0. Exit")
     print("------------------------------------------")
 
@@ -26,7 +25,7 @@ def show_menu():
 def main():
     while True:
         show_menu()
-        choice = read_number("Enter your choice: ", 0, 10)
+        choice = read_number("Enter your choice: ", 0, 9)
         if choice == 1:
             add_doctor()
         elif choice == 2:
@@ -45,11 +44,12 @@ def main():
             modify_appointment()
         elif choice == 9:
             search_appointments()
-        elif choice == 10:
-            appointments_by_date()
         else:
             print("Goodbye!")
             break
 
 
 main()
+
+
+
