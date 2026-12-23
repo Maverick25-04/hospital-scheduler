@@ -1,10 +1,9 @@
-# Hospital Appointment Scheduler (menu driven)
 from datetime import datetime
 
 # Data, input checks and helper functions
-doctors = []        # each item: {"id", "name", "specialization"}
-patients = []       # each item: {"id", "name", "age", "contact"}
-appointments = []   # each item: {"id", "doctor_id", "patient_id", "date", "time", "status"}
+doctors = []     
+patients = []      
+appointments = []   
 
 SLOTS = []
 for hour in range(9, 17):
