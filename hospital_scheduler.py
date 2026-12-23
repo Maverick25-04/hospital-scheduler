@@ -1,10 +1,7 @@
 # Hospital Appointment Scheduler (menu driven)
 from datetime import datetime
 
-
-# ============================================================
 # Data, input checks and helper functions
-# ============================================================
 doctors = []        # each item: {"id", "name", "specialization"}
 patients = []       # each item: {"id", "name", "age", "contact"}
 appointments = []   # each item: {"id", "doctor_id", "patient_id", "date", "time", "status"}
@@ -121,9 +118,8 @@ def print_appointment_list(items):
         print_appointment(a)
 
 
-# ============================================================
+
 # Doctors, patients and search
-# ============================================================
 patient_count = 0
 
 def add_doctor():
@@ -204,9 +200,7 @@ def search_appointments():
     print_appointment_list(results)
 
 
-# ============================================================
 # Free times, booking, cancelling and modifying
-# ============================================================
 appointment_count = 0
 
 
