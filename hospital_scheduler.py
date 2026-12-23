@@ -1,13 +1,10 @@
-# Hospital Appointment Scheduler (menu driven)
 from datetime import datetime
 
-
-# ============================================================
 # Data, input checks and helper functions
-# ============================================================
-doctors = []        # each item: {"id", "name", "specialization"}
-patients = []       # each item: {"id", "name", "age", "contact"}
-appointments = []   # each item: {"id", "doctor_id", "patient_id", "date", "time", "status"}
+
+doctors = []       
+patients = []       
+appointments = []   
 
 SLOTS = []
 for hour in range(9, 17):
@@ -93,7 +90,6 @@ def find_appointment(appt_id):
 
 
 def sort_key(appt):
-    # Turns DD-MM-YYYY into YYYYMMDD so dates sort correctly, then adds time
     day, month, year = appt["date"].split("-")
     return year + month + day + appt["time"]
 
@@ -119,9 +115,7 @@ def print_appointment_list(items):
         print_appointment(a)
 
 
-# ============================================================
 # Doctors, patients and search
-# ============================================================
 patient_count = 0
 
 def add_doctor():
@@ -209,9 +203,7 @@ def appointments_by_date():
     print_appointment_list(results)
 
 
-# ============================================================
 # Free times, booking, cancelling and modifying
-# ============================================================
 appointment_count = 0
 
 
@@ -385,10 +377,7 @@ def modify_appointment():
     print("\n  APPOINTMENT MODIFIED")
     print_appointment(appt)
 
-
-# ============================================================
 # Main menu
-# ============================================================
 def show_menu():
     print("\n==========================================")
     print("      HOSPITAL APPOINTMENT SCHEDULER")
