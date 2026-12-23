@@ -1,10 +1,13 @@
+# Hospital Appointment Scheduler (menu driven)
 from datetime import datetime
 
-# Data, input checks and helper functions
 
-doctors = []       
-patients = []       
-appointments = []   
+# ============================================================
+# Data, input checks and helper functions
+# ============================================================
+doctors = []        # each item: {"id", "name", "specialization"}
+patients = []       # each item: {"id", "name", "age", "contact"}
+appointments = []   # each item: {"id", "doctor_id", "patient_id", "date", "time", "status"}
 
 SLOTS = []
 for hour in range(9, 17):
@@ -44,6 +47,8 @@ def is_valid_date(text):
     if len(day) != 2 or len(month) != 2 or len(year) != 4:
         return False
     day, month, year = int(day), int(month), int(year)
+    if year < 1:
+        return False
     if month < 1 or month > 12:
         return False
     days_in_month = [31, 29 if is_leap(year) else 28, 31, 30, 31, 30,
@@ -90,6 +95,7 @@ def find_appointment(appt_id):
 
 
 def sort_key(appt):
+    # Turns DD-MM-YYYY into YYYYMMDD so dates sort correctly, then adds time
     day, month, year = appt["date"].split("-")
     return year + month + day + appt["time"]
 
@@ -115,7 +121,9 @@ def print_appointment_list(items):
         print_appointment(a)
 
 
+# ============================================================
 # Doctors, patients and search
+# ============================================================
 patient_count = 0
 
 def add_doctor():
@@ -126,22 +134,26 @@ def add_doctor():
         return
     name = read_text("Doctor name: ")
     spec = read_text("Specialization: ").title()
-    doctors.append({"id": doctor_id, "name": name, "specialization": spec})
-    print(f"  Doctor {name} ({spec}) added with ID {doctor_id}.")
+    fee = read_number("Consultation fee (Rs.): ", 1, 100000)
+    doctors.append({"id": doctor_id, "name": name, "specialization": spec, "fee": fee})
+    print(f"  Doctor {name} ({spec}), fee Rs. {fee}, added with ID {doctor_id}.")
 
 def add_patient():
     global patient_count
     print("\n--- Add Patient ---")
     name = read_text("Patient name: ")
     age = read_number("Age: ", 0, 120)
+    print("  Gender: 1. Male  2. Female  3. Other")
+    gender = ["Male", "Female", "Other"][read_number("  Choose gender: ", 1, 3) - 1]
     while True:
-        contact = read_text("Contact number: ")
-        if contact.isdigit() and 7 <= len(contact) <= 15:
+        contact = read_text("Contact number (10 digits): ")
+        if contact.isdigit() and len(contact) == 10:
             break
-        print("  Enter digits only (7 to 15 digits).")
+        print("  Enter exactly 10 digits.")
     patient_count += 1
     patient_id = f"P{patient_count:03d}"
-    patients.append({"id": patient_id, "name": name, "age": age, "contact": contact})
+    patients.append({"id": patient_id, "name": name, "age": age, "gender": gender,
+                     "contact": contact})
     print(f"  Patient registered. Patient ID: {patient_id}")
 
 
@@ -160,7 +172,7 @@ def show_doctors():
         print(f"\n  {s}")
         for d in doctors:
             if d["specialization"] == s:
-                print(f"    {d['id']:<8} Dr. {d['name']}")
+                print(f"    {d['id']:<8} Dr. {d['name']:<15} Fee: Rs. {d['fee']}")
 
 
 def show_patients():
@@ -169,7 +181,7 @@ def show_patients():
         print("  No patients registered yet.")
         return
     for p in patients:
-        print(f"  {p['id']}  {p['name']:<15} Age: {p['age']:<3} Contact: {p['contact']}")
+        print(f"  {p['id']}  {p['name']:<15} Age: {p['age']:<3} Gender: {p['gender']:<7} Contact: {p['contact']}")
 
 def search_appointments():
     print("\n--- Search Appointments ---")
@@ -192,18 +204,9 @@ def search_appointments():
     print_appointment_list(results)
 
 
-def appointments_by_date():
-    print("\n--- Appointments by Date ---")
-    date = read_date()
-    results = []
-    for a in appointments:
-        if a["status"] == "Booked" and a["date"] == date:
-            results.append(a)
-    print(f"\n  Appointments on {date}:")
-    print_appointment_list(results)
-
-
+# ============================================================
 # Free times, booking, cancelling and modifying
+# ============================================================
 appointment_count = 0
 
 
@@ -377,7 +380,10 @@ def modify_appointment():
     print("\n  APPOINTMENT MODIFIED")
     print_appointment(appt)
 
+
+# ============================================================
 # Main menu
+# ============================================================
 def show_menu():
     print("\n==========================================")
     print("      HOSPITAL APPOINTMENT SCHEDULER")
@@ -391,7 +397,6 @@ def show_menu():
     print(" 7. Cancel appointment")
     print(" 8. Modify appointment")
     print(" 9. Search appointments (patient / doctor)")
-    print("10. Appointments for a date")
     print(" 0. Exit")
     print("------------------------------------------")
 
@@ -399,7 +404,7 @@ def show_menu():
 def main():
     while True:
         show_menu()
-        choice = read_number("Enter your choice: ", 0, 10)
+        choice = read_number("Enter your choice: ", 0, 9)
         if choice == 1:
             add_doctor()
         elif choice == 2:
@@ -418,8 +423,6 @@ def main():
             modify_appointment()
         elif choice == 9:
             search_appointments()
-        elif choice == 10:
-            appointments_by_date()
         else:
             print("Goodbye!")
             break
